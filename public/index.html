@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter · Restaurant POS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Counter home"><span class="brand-icon">c<span>·</span></span><span>counter<span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-button active" data-view="register"><span data-icon="grid"></span> Register</button>
+      <button class="nav-button" data-view="receipts"><span data-icon="receipt"></span> Receipts <span id="receipt-count" class="nav-count">0</span></button>
+      <button class="nav-button" data-view="project"><span data-icon="layers"></span> Project progress</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="demo-badge">CLASS PROJECT · V0.1</span><p>A little counter.<br>A smoother checkout.</p><div class="operator"><span class="avatar">AB</span><div><strong>Alieu & partner</strong><small>Demo workspace</small></div></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="page-label">Register</strong></div><div class="topbar-right"><span id="connection" class="connection">Connecting…</span><span id="today"></span></div></header>
+    <section id="register-view" class="view">
+      <div class="register-layout">
+        <section class="menu-panel" aria-label="Product menu">
+          <div class="page-heading"><div><div class="eyebrow">GOOD FOOD. EASY ORDERS.</div><h1>On the menu<span>.</span></h1><p>Pick something good. We’ll handle the total.</p></div><button id="import-menu" class="button secondary"><span data-icon="refresh"></span> Load API menu</button></div>
+          <div class="search-wrap"><span data-icon="search"></span><input id="menu-search" type="search" placeholder="Search the menu…" aria-label="Search menu"><span class="search-hint">MENU</span></div>
+          <div id="categories" class="categories" aria-label="Filter by category"></div>
+          <div class="section-caption"><h2 id="category-heading">All items</h2><span id="item-count"></span></div>
+          <div id="menu-grid" class="menu-grid"></div>
+          <p class="menu-footnote" id="menu-source">Sample menu · USD · demo prices</p>
+        </section>
+        <aside class="order-panel" aria-label="Current order">
+          <div class="order-heading"><div><div class="eyebrow">LET’S MAKE IT A GOOD ONE</div><h2>Current order</h2></div><span class="order-tag">NEW</span></div>
+          <div class="order-type" aria-label="Order type"><button class="selected" data-type="Takeaway">Takeaway</button><button data-type="Dine in">Dine in</button></div>
+          <label class="customer-field"><span data-icon="user"></span><input id="customer" maxlength="60" placeholder="Customer name (optional)" aria-label="Customer name"></label>
+          <div class="order-items-heading"><span>ITEMS <span id="cart-count">0</span></span><button id="clear-order" class="text-button">Clear all</button></div>
+          <div id="cart" class="cart"></div>
+          <div class="order-summary"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Tax <small>(6.25% demo)</small></span><strong id="tax">$0.00</strong></div><div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div><button id="checkout" class="button primary checkout" disabled><span data-icon="card"></span> Checkout <span id="checkout-total">$0.00</span></button><p class="checkout-note">Demo checkout · no real payments</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="receipts-view" class="view content-page" hidden>
+      <div class="page-heading"><div><div class="eyebrow">EVERY ORDER, ALL TOGETHER</div><h1>Receipts<span>.</span></h1><p>Find a completed order, open it, and print a copy.</p></div><button id="export-receipts" class="button secondary"><span data-icon="download"></span> Export JSON</button></div>
+      <div class="stat-grid"><div class="stat"><span>Saved orders</span><strong id="stat-orders">0</strong></div><div class="stat"><span>Demo sales total</span><strong id="stat-sales">$0.00</strong></div><div class="stat"><span>Average order</span><strong id="stat-average">$0.00</strong></div></div>
+      <div id="receipt-list" class="receipt-list"></div>
+      <p class="menu-footnote">Local prototype storage. PostgreSQL will be added in the next phase.</p>
+    </section>
+
+    <section id="project-view" class="view content-page" hidden>
+      <div class="page-heading"><div><div class="eyebrow">COMP 335 · WORK IN PROGRESS</div><h1>From order to receipt<span>.</span></h1><p>A restaurant POS built with the web development concepts we learned.</p></div><span class="progress-pill">Progress demo</span></div>
+      <div class="project-grid"><article class="project-card"><span class="card-kicker">WORKING IN THIS VERSION</span><h2>The first checkout flow.</h2><ul class="feature-list"><li>Menu layout, category filters and search</li><li>Add items, adjust quantities and calculate totals</li><li>Cash checkout with change calculation</li><li>Simulated card checkout</li><li>Generate, save, reopen and print receipts</li><li>Import sample food data from DummyJSON</li></ul></article><article class="project-card"><span class="card-kicker planned">NEXT PHASE</span><h2>Build out the back office.</h2><ul class="roadmap"><li><strong>Cashier & admin accounts</strong><span>Passport, sessions and bcrypt</span></li><li><strong>PostgreSQL storage</strong><span>Menu items, users, orders and order items</span></li><li><strong>Menu management</strong><span>Add, update and remove menu items</span></li><li><strong>Sales reporting & deployment</strong><span>Filter orders by date and deploy to Render</span></li></ul></article></div>
+      <article class="api-card"><div class="api-mark">{ }</div><div><h2>A free API for the menu.</h2><p>DummyJSON supplies sample recipe names and photos. Our application adds demo prices and handles the cart and receipts. No API key is needed.</p><a href="https://dummyjson.com/docs/recipes" target="_blank" rel="noopener">Read the API documentation</a></div></article>
+    </section>
+  </main>
+
+  <dialog id="payment-dialog" class="payment-dialog"><form id="payment-form"><div class="modal-heading"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Complete order</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close checkout">×</button></div><div class="payment-total"><span>Amount due</span><strong id="payment-total">$0.00</strong></div><div class="payment-options"><label><input type="radio" name="payment" value="cash" checked> Cash</label><label><input type="radio" name="payment" value="card"> Demo card</label></div><div id="cash-fields"><label class="input-label" for="cash-received">Cash received ($)</label><input id="cash-received" class="large-input" type="number" min="0" max="100000" step="0.01" inputmode="decimal"><div class="quick-cash"><button type="button" id="exact-cash">Exact amount</button><button type="button" data-cash="20">$20</button><button type="button" data-cash="50">$50</button><button type="button" data-cash="100">$100</button></div><div class="change-row"><span>Change due</span><strong id="change-due">$0.00</strong></div></div><p id="card-note" hidden class="info-note">This records a demo card sale. No card details are collected and no money is charged.</p><p id="payment-error" role="alert" class="error-message"></p><button id="complete-sale" type="submit" class="button primary">Complete demo sale</button></form></dialog>
+
+  <dialog id="receipt-dialog" class="receipt-dialog"><div class="receipt-toolbar"><span class="saved-label">Order saved</span><button class="icon-button close-dialog" aria-label="Close receipt">×</button></div><div id="receipt-paper" class="receipt-paper"></div><div class="receipt-actions"><button id="download-receipt" class="button secondary"><span data-icon="download"></span> Save HTML</button><button id="print-receipt" class="button primary"><span data-icon="printer"></span> Print / PDF</button></div><p class="receipt-help">Choose “Save as PDF” in your browser’s print window.</p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

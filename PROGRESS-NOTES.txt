@@ -1,0 +1,16 @@
+Our project is a restaurant point-of-sale system called Counter.
+
+So far we have the register layout, menu categories, search and a working cart. We can change quantities, calculate the total, complete a demo payment and generate a receipt. Receipts can be saved, reopened and printed.
+
+We connected a free API called DummyJSON to load sample food names and pictures. The prices are sample prices we set ourselves.
+
+Right now the Node server saves receipts in a local JSON file. Next we plan to add PostgreSQL, cashier/admin login, and menu management, then deploy it to Render.
+
+DEMO ORDER:
+1. Open the register and click House burger and Golden fries.
+2. Change a quantity and switch between categories or search.
+3. Checkout with cash. Enter 20 and complete the demo sale.
+4. Show the generated receipt. Click Print / PDF for the print preview.
+5. Close the receipt and open Receipts to show it was saved.
+6. Click Load API menu to demonstrate the free API, if internet is available.
+7. Open Project progress to explain what is done and what is next.
