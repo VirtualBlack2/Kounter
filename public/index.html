@@ -3,63 +3,966 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Counter · Restaurant POS</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="catalog.js" defer></script>
-  <script src="app.js" defer></script>
+  <title>Kounter</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #222;
+      background: #fafafa;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    input, select {
+      padding: 11px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .green {
+      background: #286745;
+      color: white;
+      border-color: #286745;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Login page */
+    #login {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    #login form {
+      width: 300px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      color: #286745;
+    }
+
+    h1 {
+      margin: 10px 0 28px;
+      font-size: 30px;
+    }
+
+    #login input,
+    #login button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    .error {
+      color: #a32626;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* POS layout */
+    #pos {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+    }
+
+    aside {
+      background: #efefef;
+      border-right: 1px solid #ddd;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .register-label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .user-area {
+      margin-top: auto;
+      padding-top: 30px;
+      font-size: 14px;
+    }
+
+    #logout {
+      display: block;
+      margin-top: 12px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    main {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    header {
+      height: 80px;
+      border-bottom: 1px solid #ddd;
+      background: white;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 15px 25px;
+    }
+
+    #greeting {
+      grid-column: 2;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #clock {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .register {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      height: calc(100vh - 80px);
+    }
+
+    /* Menu */
+    .menu {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    #search {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    #products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product {
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .product img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      background: #eee;
+      display: block;
+    }
+
+    .product strong {
+      display: block;
+      padding: 12px 12px 6px;
+      font-size: 15px;
+    }
+
+    .product span {
+      display: block;
+      padding: 0 12px 13px;
+      font-size: 14px;
+      color: #286745;
+    }
+
+    .source {
+      margin: 20px 0 0;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .source a {
+      color: inherit;
+    }
+
+    /* Basket */
+    .basket {
+      background: white;
+      border-left: 1px solid #ddd;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .basket h2 {
+      font-size: 21px;
+      margin: 0 0 20px;
+    }
+
+    #cart {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid #eee;
+      padding: 14px 0;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .cart-item .row {
+      font-size: 14px;
+    }
+
+    .quantity {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .quantity button {
+      padding: 3px 10px;
+    }
+
+    .summary {
+      border-top: 1px solid #ddd;
+      margin-top: 20px;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #checkout {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* Checkout and receipt */
+    dialog {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 25px;
+      max-width: calc(100vw - 25px);
+    }
+
+    dialog::backdrop {
+      background: #0006;
+    }
+
+    #paymentDialog {
+      width: 350px;
+    }
+
+    #paymentDialog input,
+    #paymentDialog select {
+      width: 100%;
+      margin: 8px 0 15px;
+    }
+
+    #paymentDialog label {
+      font-size: 14px;
+    }
+
+    #receiptDialog {
+      background: #f1f1f1;
+      width: 380px;
+      max-height: 95vh;
+      overflow: auto;
+    }
+
+    #paper {
+      background: white;
+      padding: 24px 20px;
+      font: 12px "Courier New", monospace;
+    }
+
+    #paper h2,
+    #paper .center {
+      text-align: center;
+    }
+
+    #paper h2 {
+      font-size: 24px;
+      letter-spacing: 3px;
+    }
+
+    #paper hr {
+      border: 0;
+      border-top: 1px dashed #222;
+      margin: 20px 0;
+    }
+
+    #paper .row span:last-child {
+      white-space: nowrap;
+    }
+
+    #paper .row span:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    .receipt-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 1050px) {
+      #products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #pos {
+        grid-template-columns: 130px 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      #pos {
+        display: block;
+        height: auto;
+      }
+
+      main {
+        overflow: visible;
+      }
+
+      aside {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px;
+      }
+
+      .user-area {
+        margin: 0;
+        padding: 0;
+      }
+
+      #logout {
+        display: inline;
+        margin: 0 0 0 10px;
+      }
+
+      header {
+        padding: 15px;
+        height: 70px;
+        grid-template-columns: 1fr auto;
+      }
+
+      #greeting {
+        grid-column: 1;
+        font-size: 17px;
+      }
+
+      .register {
+        display: block;
+        height: auto;
+      }
+
+      .basket {
+        border-left: 0;
+        border-top: 1px solid #ddd;
+        min-height: 400px;
+      }
+
+      #cart {
+        max-height: 300px;
+      }
+
+      .menu {
+        padding: 15px;
+      }
+    }
+
+    /* Only the receipt appears when printing. */
+    @media print {
+      @page {
+        margin: 10mm;
+      }
+
+      body > *:not(#receiptDialog) {
+        display: none !important;
+      }
+
+      #receiptDialog {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        width: 80mm;
+        max-width: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: white;
+      }
+
+      .receipt-buttons {
+        display: none;
+      }
+
+      #paper {
+        padding: 3mm;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <aside class="sidebar">
-    <a class="brand" href="./" aria-label="Counter home"><span class="brand-icon">c<span>·</span></span><span>counter<span class="brand-dot">.</span></span></a>
-    <div class="workspace-label">WORKSPACE</div>
-    <nav aria-label="Main navigation">
-      <button class="nav-button active" data-view="register"><span data-icon="grid"></span> Register</button>
-      <button class="nav-button" data-view="receipts"><span data-icon="receipt"></span> Receipts <span id="receipt-count" class="nav-count">0</span></button>
-      <button class="nav-button" data-view="project"><span data-icon="layers"></span> Project progress</button>
-    </nav>
-    <div class="sidebar-bottom"><span class="demo-badge">CLASS PROJECT · V0.1</span><p>A little counter.<br>A smoother checkout.</p><div class="operator"><span class="avatar">AB</span><div><strong>Alieu & partner</strong><small>Demo workspace</small></div></div></div>
-  </aside>
+  <!-- Login -->
+  <section id="login">
+    <form id="loginForm">
 
-  <main>
-    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="page-label">Register</strong></div><div class="topbar-right"><span id="connection" class="connection">Connecting…</span><span id="today"></span></div></header>
-    <section id="register-view" class="view">
-      <div class="register-layout">
-        <section class="menu-panel" aria-label="Product menu">
-          <div class="page-heading"><div><div class="eyebrow">GOOD FOOD. EASY ORDERS.</div><h1>On the menu<span>.</span></h1><p>Pick something good. We’ll handle the total.</p></div><button id="import-menu" class="button secondary"><span data-icon="refresh"></span> Load API menu</button></div>
-          <div class="search-wrap"><span data-icon="search"></span><input id="menu-search" type="search" placeholder="Search the menu…" aria-label="Search menu"><span class="search-hint">MENU</span></div>
-          <div id="categories" class="categories" aria-label="Filter by category"></div>
-          <div class="section-caption"><h2 id="category-heading">All items</h2><span id="item-count"></span></div>
-          <div id="menu-grid" class="menu-grid"></div>
-          <p class="menu-footnote" id="menu-source">Sample menu · USD · demo prices</p>
-        </section>
-        <aside class="order-panel" aria-label="Current order">
-          <div class="order-heading"><div><div class="eyebrow">LET’S MAKE IT A GOOD ONE</div><h2>Current order</h2></div><span class="order-tag">NEW</span></div>
-          <div class="order-type" aria-label="Order type"><button class="selected" data-type="Takeaway">Takeaway</button><button data-type="Dine in">Dine in</button></div>
-          <label class="customer-field"><span data-icon="user"></span><input id="customer" maxlength="60" placeholder="Customer name (optional)" aria-label="Customer name"></label>
-          <div class="order-items-heading"><span>ITEMS <span id="cart-count">0</span></span><button id="clear-order" class="text-button">Clear all</button></div>
-          <div id="cart" class="cart"></div>
-          <div class="order-summary"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Tax <small>(6.25% demo)</small></span><strong id="tax">$0.00</strong></div><div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div><button id="checkout" class="button primary checkout" disabled><span data-icon="card"></span> Checkout <span id="checkout-total">$0.00</span></button><p class="checkout-note">Demo checkout · no real payments</p></div>
-        </aside>
+      <svg class="logo" viewBox="0 0 100 100"
+           role="img" aria-label="K basket logo">
+        <path
+          d="M17 36h66L73 86H27Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5">
+        </path>
+
+        <path
+          d="m31 37 12-23m26 23L57 14"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round">
+        </path>
+
+        <text
+          x="50" y="73"
+          text-anchor="middle"
+          font-family="Arial"
+          font-size="34"
+          font-weight="bold"
+          fill="currentColor">K</text>
+      </svg>
+
+      <h1>Kounter</h1>
+
+      <input id="username"
+             placeholder="Username"
+             aria-label="Username"
+             autocomplete="username"
+             required>
+
+      <input id="password"
+             type="password"
+             placeholder="Password"
+             aria-label="Password"
+             autocomplete="current-password"
+             required>
+
+      <p id="loginError" class="error" role="alert"></p>
+
+      <button class="green">Log in</button>
+    </form>
+  </section>
+
+  <!-- Register -->
+  <section id="pos" hidden>
+    <aside>
+      <div class="register-label">Register 1</div>
+
+      <div class="user-area">
+        <strong id="loggedInUser"></strong>
+        <button id="logout">Log out</button>
       </div>
-    </section>
+    </aside>
 
-    <section id="receipts-view" class="view content-page" hidden>
-      <div class="page-heading"><div><div class="eyebrow">EVERY ORDER, ALL TOGETHER</div><h1>Receipts<span>.</span></h1><p>Find a completed order, open it, and print a copy.</p></div><button id="export-receipts" class="button secondary"><span data-icon="download"></span> Export JSON</button></div>
-      <div class="stat-grid"><div class="stat"><span>Saved orders</span><strong id="stat-orders">0</strong></div><div class="stat"><span>Demo sales total</span><strong id="stat-sales">$0.00</strong></div><div class="stat"><span>Average order</span><strong id="stat-average">$0.00</strong></div></div>
-      <div id="receipt-list" class="receipt-list"></div>
-      <p class="menu-footnote">Local prototype storage. PostgreSQL will be added in the next phase.</p>
-    </section>
+    <main>
+      <header>
+        <div id="greeting"></div>
+        <div id="clock"></div>
+      </header>
 
-    <section id="project-view" class="view content-page" hidden>
-      <div class="page-heading"><div><div class="eyebrow">COMP 335 · WORK IN PROGRESS</div><h1>From order to receipt<span>.</span></h1><p>A restaurant POS built with the web development concepts we learned.</p></div><span class="progress-pill">Progress demo</span></div>
-      <div class="project-grid"><article class="project-card"><span class="card-kicker">WORKING IN THIS VERSION</span><h2>The first checkout flow.</h2><ul class="feature-list"><li>Menu layout, category filters and search</li><li>Add items, adjust quantities and calculate totals</li><li>Cash checkout with change calculation</li><li>Simulated card checkout</li><li>Generate, save, reopen and print receipts</li><li>Import sample food data from DummyJSON</li></ul></article><article class="project-card"><span class="card-kicker planned">NEXT PHASE</span><h2>Build out the back office.</h2><ul class="roadmap"><li><strong>Cashier & admin accounts</strong><span>Passport, sessions and bcrypt</span></li><li><strong>PostgreSQL storage</strong><span>Menu items, users, orders and order items</span></li><li><strong>Menu management</strong><span>Add, update and remove menu items</span></li><li><strong>Sales reporting & deployment</strong><span>Filter orders by date and deploy to Render</span></li></ul></article></div>
-      <article class="api-card"><div class="api-mark">{ }</div><div><h2>A free API for the menu.</h2><p>DummyJSON supplies sample recipe names and photos. Our application adds demo prices and handles the cart and receipts. No API key is needed.</p><a href="https://dummyjson.com/docs/recipes" target="_blank" rel="noopener">Read the API documentation</a></div></article>
-    </section>
-  </main>
+      <div class="register">
+        <section class="menu">
+          <input id="search"
+                 type="search"
+                 placeholder="Search menu"
+                 aria-label="Search menu">
 
-  <dialog id="payment-dialog" class="payment-dialog"><form id="payment-form"><div class="modal-heading"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Complete order</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close checkout">×</button></div><div class="payment-total"><span>Amount due</span><strong id="payment-total">$0.00</strong></div><div class="payment-options"><label><input type="radio" name="payment" value="cash" checked> Cash</label><label><input type="radio" name="payment" value="card"> Demo card</label></div><div id="cash-fields"><label class="input-label" for="cash-received">Cash received ($)</label><input id="cash-received" class="large-input" type="number" min="0" max="100000" step="0.01" inputmode="decimal"><div class="quick-cash"><button type="button" id="exact-cash">Exact amount</button><button type="button" data-cash="20">$20</button><button type="button" data-cash="50">$50</button><button type="button" data-cash="100">$100</button></div><div class="change-row"><span>Change due</span><strong id="change-due">$0.00</strong></div></div><p id="card-note" hidden class="info-note">This records a demo card sale. No card details are collected and no money is charged.</p><p id="payment-error" role="alert" class="error-message"></p><button id="complete-sale" type="submit" class="button primary">Complete demo sale</button></form></dialog>
+          <p id="menuMessage"></p>
+          <button id="retryMenu" hidden>Retry</button>
 
-  <dialog id="receipt-dialog" class="receipt-dialog"><div class="receipt-toolbar"><span class="saved-label">Order saved</span><button class="icon-button close-dialog" aria-label="Close receipt">×</button></div><div id="receipt-paper" class="receipt-paper"></div><div class="receipt-actions"><button id="download-receipt" class="button secondary"><span data-icon="download"></span> Save HTML</button><button id="print-receipt" class="button primary"><span data-icon="printer"></span> Print / PDF</button></div><p class="receipt-help">Choose “Save as PDF” in your browser’s print window.</p></dialog>
-  <div id="toast" class="toast" role="status" hidden></div>
+          <div id="products"></div>
+
+          <p class="source">
+            Food names and photos:
+            <a href="https://www.themealdb.com"
+               target="_blank"
+               rel="noopener">TheMealDB</a>.
+            Sample prices.
+          </p>
+        </section>
+
+        <section class="basket">
+          <h2>Basket</h2>
+
+          <div id="cart"></div>
+
+          <div class="summary">
+            <div class="row">
+              <span>Subtotal</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+
+            <div class="row">
+              <span>Tax (6.25% demo)</span>
+              <span id="tax">$0.00</span>
+            </div>
+
+            <div class="row total">
+              <span>Total</span>
+              <span id="total">$0.00</span>
+            </div>
+
+            <button id="checkout" class="green" disabled>
+              Checkout
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- Checkout -->
+  <dialog id="paymentDialog">
+    <form id="paymentForm">
+      <h2>Checkout</h2>
+
+      <p>Total: <strong id="paymentTotal"></strong></p>
+
+      <label for="paymentMethod">Payment method</label>
+
+      <select id="paymentMethod">
+        <option value="cash">Cash</option>
+        <option value="card">Demo card</option>
+      </select>
+
+      <div id="cashField">
+        <label for="cash">Cash received ($)</label>
+        <input id="cash"
+               type="number"
+               min="0"
+               step="0.01"
+               max="100000">
+      </div>
+
+      <p id="paymentError" class="error" role="alert"></p>
+
+      <button type="button" id="cancelPayment">Cancel</button>
+      <button id="finishOrder" class="green">Complete order</button>
+    </form>
+  </dialog>
+
+  <!-- Receipt -->
+  <dialog id="receiptDialog">
+    <div id="paper"></div>
+
+    <div class="receipt-buttons">
+      <button id="closeReceipt">Close</button>
+      <button id="printReceipt" class="green">
+        Print / Save PDF
+      </button>
+    </div>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const money = cents => '$' + (cents / 100).toFixed(2);
+
+    // Display API/user text safely.
+    const safe = text => String(text).replace(
+      /[&<>"']/g,
+      character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character])
+    );
+
+    let menu = [];
+    let cart = [];
+    let currentUser = null;
+
+    async function request(url, method = 'GET', data) {
+      const response = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: data ? JSON.stringify(data) : undefined
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Request failed.');
+      }
+
+      return result;
+    }
+
+    function amounts() {
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      const tax = Math.round(subtotal * 0.0625);
+
+      return {
+        subtotal,
+        tax,
+        total: subtotal + tax
+      };
+    }
+
+    function drawMenu() {
+      const query = $('search').value.toLowerCase().trim();
+
+      const shown = menu.filter(item =>
+        item.name.toLowerCase().includes(query)
+      );
+
+      $('products').innerHTML = shown.map(item => `
+        <button class="product" data-id="${safe(item.id)}">
+          <img src="${safe(item.image)}"
+               alt=""
+               loading="lazy">
+
+          <strong>${safe(item.name)}</strong>
+          <span>${money(item.price)}</span>
+        </button>
+      `).join('');
+
+      $('menuMessage').textContent =
+        menu.length && !shown.length
+          ? 'No matching items.'
+          : '';
+    }
+
+    async function loadMenu() {
+      $('menuMessage').textContent = 'Loading menu…';
+      $('retryMenu').hidden = true;
+
+      try {
+        menu = await request('/api/menu');
+        drawMenu();
+      } catch (error) {
+        $('menuMessage').textContent = error.message;
+        $('retryMenu').hidden = false;
+      }
+    }
+
+    function drawCart() {
+      $('cart').innerHTML = cart.length
+        ? cart.map(item => `
+          <div class="cart-item">
+            <div class="row">
+              <span>${safe(item.name)}</span>
+              <strong>
+                ${money(item.price * item.quantity)}
+              </strong>
+            </div>
+
+            <div class="quantity">
+              <button data-id="${safe(item.id)}"
+                      data-change="-1"
+                      aria-label="Decrease ${safe(item.name)}">
+                −
+              </button>
+
+              <span>${item.quantity}</span>
+
+              <button data-id="${safe(item.id)}"
+                      data-change="1"
+                      aria-label="Increase ${safe(item.name)}">
+                +
+              </button>
+            </div>
+          </div>
+        `).join('')
+        : '<p>Your basket is empty.</p>';
+
+      const total = amounts();
+
+      $('subtotal').textContent = money(total.subtotal);
+      $('tax').textContent = money(total.tax);
+      $('total').textContent = money(total.total);
+
+      $('checkout').disabled = !cart.length;
+    }
+
+    function openRegister(user) {
+      currentUser = user;
+
+      $('login').hidden = true;
+      $('pos').hidden = false;
+
+      $('loggedInUser').textContent = user.name;
+      $('greeting').textContent =
+        'HELLO, ' + user.name.toUpperCase();
+
+      drawCart();
+      loadMenu();
+    }
+
+    $('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      $('loginError').textContent = '';
+
+      try {
+        const user = await request('/api/login', 'POST', {
+          username: $('username').value,
+          password: $('password').value
+        });
+
+        $('password').value = '';
+        openRegister(user);
+      } catch (error) {
+        $('loginError').textContent = error.message;
+      }
+    });
+
+    $('logout').addEventListener('click', async () => {
+      try {
+        await request('/api/logout', 'POST');
+
+        cart = [];
+        currentUser = null;
+
+        $('pos').hidden = true;
+        $('login').hidden = false;
+        $('loginError').textContent = '';
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    $('retryMenu').onclick = loadMenu;
+    $('search').oninput = drawMenu;
+
+    // Click a meal to add it.
+    $('products').onclick = event => {
+      const button = event.target.closest('[data-id]');
+      if (!button) return;
+
+      const product = menu.find(
+        item => item.id === button.dataset.id
+      );
+
+      const existing = cart.find(
+        item => item.id === product.id
+      );
+
+      if (existing) {
+        existing.quantity = Math.min(99, existing.quantity + 1);
+      } else {
+        cart.push({
+          ...product,
+          quantity: 1
+        });
+      }
+
+      drawCart();
+    };
+
+    // Change quantity. Zero removes the item.
+    $('cart').onclick = event => {
+      const button = event.target.closest('[data-change]');
+      if (!button) return;
+
+      const item = cart.find(
+        item => item.id === button.dataset.id
+      );
+
+      item.quantity = Math.min(
+        99,
+        item.quantity + Number(button.dataset.change)
+      );
+
+      cart = cart.filter(item => item.quantity > 0);
+      drawCart();
+    };
+
+    $('checkout').onclick = () => {
+      $('paymentTotal').textContent = money(amounts().total);
+      $('cash').value = (amounts().total / 100).toFixed(2);
+      $('paymentError').textContent = '';
+
+      $('paymentDialog').showModal();
+    };
+
+    $('paymentMethod').onchange = () => {
+      const usingCash = $('paymentMethod').value === 'cash';
+
+      $('cashField').hidden = !usingCash;
+      $('cash').disabled = !usingCash;
+    };
+
+    $('cancelPayment').onclick = () => {
+      $('paymentDialog').close();
+    };
+
+    $('paymentForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      $('finishOrder').disabled = true;
+      $('paymentError').textContent = '';
+
+      try {
+        const receipt = await request('/api/receipts', 'POST', {
+          items: cart.map(item => ({
+            id: item.id,
+            quantity: item.quantity
+          })),
+          payment: $('paymentMethod').value,
+          cash: Math.round(Number($('cash').value) * 100)
+        });
+
+        cart = [];
+        drawCart();
+        $('paymentDialog').close();
+
+        $('paper').innerHTML = `
+          <h2>KOUNTER</h2>
+          <p class="center">RECEIPT · REGISTER 1</p>
+
+          <hr>
+
+          <p>${safe(receipt.id)}</p>
+          <p>${new Date(receipt.date).toLocaleString()}</p>
+          <p>Cashier: ${safe(receipt.cashier)}</p>
+
+          <hr>
+
+          ${receipt.items.map(item => `
+            <div class="row">
+              <span>
+                ${item.quantity} x ${safe(item.name)}
+              </span>
+              <span>
+                ${money(item.price * item.quantity)}
+              </span>
+            </div>
+          `).join('')}
+
+          <hr>
+
+          <div class="row">
+            <span>SUBTOTAL</span>
+            <span>${money(receipt.subtotal)}</span>
+          </div>
+
+          <div class="row">
+            <span>TAX</span>
+            <span>${money(receipt.tax)}</span>
+          </div>
+
+          <div class="row">
+            <strong>TOTAL</strong>
+            <strong>${money(receipt.total)}</strong>
+          </div>
+
+          <div class="row">
+            <span>
+              ${receipt.payment === 'cash' ? 'CASH' : 'DEMO CARD'}
+            </span>
+            <span>${money(receipt.cash)}</span>
+          </div>
+
+          ${receipt.payment === 'cash' ? `
+            <div class="row">
+              <span>CHANGE</span>
+              <span>${money(receipt.change)}</span>
+            </div>
+          ` : ''}
+
+          <hr>
+
+          <p class="center">THANK YOU!</p>
+          <p class="center">Class project · no real payment</p>
+        `;
+
+        $('receiptDialog').showModal();
+      } catch (error) {
+        $('paymentError').textContent = error.message;
+      } finally {
+        $('finishOrder').disabled = false;
+      }
+    });
+
+    $('closeReceipt').onclick = () => {
+      $('receiptDialog').close();
+    };
+
+    $('printReceipt').onclick = () => {
+      window.print();
+    };
+
+    function updateClock() {
+      $('clock').textContent = new Date().toLocaleTimeString(
+        [],
+        {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }
+      );
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Keep the user logged in when the page refreshes.
+    request('/api/me')
+      .then(user => {
+        if (user) openRegister(user);
+      })
+      .catch(() => {
+        $('loginError').textContent =
+          'Start the Node server and open localhost:3000.';
+      });
+  </script>
 </body>
 </html>
