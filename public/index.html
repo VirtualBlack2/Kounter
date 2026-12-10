@@ -544,7 +544,7 @@
             </div>
 
             <div class="row">
-              <span>Tax (6.25% demo)</span>
+              <span>Tax (6.25% mass tax)</span>
               <span id="tax">$0.00</span>
             </div>
 
@@ -573,7 +573,7 @@
 
       <select id="paymentMethod">
         <option value="cash">Cash</option>
-        <option value="card">Demo card</option>
+        <option value="card">Credit Card</option>
       </select>
 
       <div id="cashField">
@@ -876,6 +876,8 @@
 
           <hr>
 
+          <p><strong>ITEMS</strong></p>
+
           ${receipt.items.map(item => `
             <div class="row">
               <span>
@@ -906,7 +908,7 @@
 
           <div class="row">
             <span>
-              ${receipt.payment === 'cash' ? 'CASH' : 'DEMO CARD'}
+              ${receipt.payment === 'cash' ? 'CASH' : 'CREDIT CARD'}
             </span>
             <span>${money(receipt.cash)}</span>
           </div>
@@ -921,7 +923,7 @@
           <hr>
 
           <p class="center">THANK YOU!</p>
-          <p class="center">Class project · no real payment</p>
+          <p class="center">We did not actually take your money</p>
         `;
 
         $('receiptDialog').showModal();
