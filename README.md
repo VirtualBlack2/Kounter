@@ -1,6 +1,7 @@
 # Counter POS System
 
-A restaurant register project for COMP 335. Built with HTML, CSS, JavaScript and Node/Express. Alieu and Joel can change the store name, menu and design.
+A restaurant register project for COMP 335. Built with HTML, CSS, JavaScript and Node/Express. 
+Alieu and Joel
 
 ## TheMealDB API
 
