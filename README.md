@@ -1,4 +1,4 @@
-# Counter POS System
+# Kounter POS System
 
 A restaurant register project for COMP 335.
 Alieu and Joel
