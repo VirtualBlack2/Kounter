@@ -98,7 +98,7 @@ async function getMenu() {
   const { rows } = await pool.query(
     `SELECT id, name, image_url AS image, price_cents AS price, category
      FROM the_meal_deal_menu
-     WHERE active = true AND category IN ('food', 'drinks', 'dessert') AND id = ANY($1::text[])
+     WHERE active = true AND category IN ('food', 'drinks', 'dessert')
      ORDER BY name`
   );
 
@@ -181,7 +181,7 @@ async function createReceipt(payload) {
   const { rows: products } = await pool.query(
     `SELECT id, name, price_cents
      FROM the_meal_deal_menu
-     WHERE active = true AND category IN ('food', 'drinks') AND id = ANY($1::text[])`,
+          WHERE active = true AND category IN ('food', 'drinks', 'dessert') AND id = ANY($1::text[])`,
     [[...seen]]
   );
   const productsById = new Map(products.map(product => [product.id, product]));
