@@ -50,7 +50,7 @@
     addLine(paper, 'Total', money(receipt.total), 'grand-total');
     addLine(
       paper,
-      receipt.payment === 'cash' ? 'Cash received' : 'Card (demo)',
+      receipt.payment === 'cash' ? 'Cash received' : 'Platinum Monopoly Card',
       money(receipt.cash)
     );
     if (receipt.payment === 'cash') {
