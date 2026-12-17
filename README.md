@@ -1,4 +1,5 @@
 # Kounter
+https://kounter-tjn7.onrender.com
 
 Kounter is our COMP 335 point-of-sale project. A cashier can sign in, select items, check out a sale, and reopen or print a saved receipt. A manager can use the Admin page to create cashier accounts.
 
