@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin | Kounter</title>
+    <link rel="stylesheet" href="/stylesheets/pos.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1 class="brand"><a href="/register"><img src="/kounter.svg" alt=""> Kounter</a></h1>
+        <nav class="site-nav" aria-label="Main navigation"><a href="/register">Register</a>
+            <a href="/receipts">Receipts</a><a href="/admin" aria-current="page">Admin</a>
+            <button type="button" id="logout">Log out</button>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="panel login-panel">
+            <h2>Add a cashier</h2>
+            <form id="cashierForm">
+                <label class="form-row">Display name<input name="name" required maxlength="60"></label>
+                <label class="form-row">Username<input name="username" required minlength="3" maxlength="40"
+                        pattern="[a-zA-Z0-9_.\-]{3,40}" autocomplete="off"></label>
+                <label class="form-row">Temporary password<input name="password" type="password" required minlength="8"
+                        maxlength="72" autocomplete="new-password"></label>
+                <button class="button full-width">Create cashier</button>
+                <p id="adminStatus" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <script src="/javascripts/session.js"></script>
+    <script src="/javascripts/admin.js"></script>
+</body>
+
+</html>

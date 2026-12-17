@@ -1,0 +1,243 @@
+#!/usr/bin/env node
+
+/**
+ * Module dependencies.
+ */
+
+var app = require('../app');
+var debug = require('debug')('project-node:server');
+var http = require('http');
+var WebSocket = require('ws');
+var TheMealDealDB = require('../the-meal-deal-db');
+var ServerResponse = require('http').ServerResponse;
+
+/**
+ * Get port from environment and store in Express.
+ */
+
+var port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+/**
+ * Create HTTP server.
+ */
+
+var server = http.createServer(app);
+var webSocketServer = new WebSocket.WebSocketServer({
+  noServer: true,
+  maxPayload: 16384
+});
+
+server.on('upgrade', function(req, socket, head) {
+  if (req.url !== '/ws') return socket.destroy();
+  if (req.headers.origin) {
+    try {
+      if (new URL(req.headers.origin).host !== req.headers.host) return socket.destroy();
+    } catch { return socket.destroy(); }
+  }
+  // Read the same signed cookie used by the normal login page.
+  app.sessionMiddleware(req, new ServerResponse(req), async function(error) {
+    try {
+      if (error) throw error;
+      var userID = req.session && req.session.passport && req.session.passport.user;
+      var user = userID && await TheMealDealDB.findUserById(userID);
+      if (!user) {
+        socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+        return;
+      }
+      req.user = user;
+      webSocketServer.handleUpgrade(req, socket, head, function(ws) {
+        ws.sessionID = req.sessionID;
+        webSocketServer.emit('connection', ws, req);
+      });
+    } catch (error) {
+      console.error('Socket login failed:', error.message);
+      socket.destroy();
+    }
+  });
+});
+
+app.closeUserSockets = function(sessionID) {
+  webSocketServer.clients.forEach(function(socket) {
+    if (socket.sessionID === sessionID) socket.close(1008, 'Logged out');
+  });
+};
+
+function send(socket, message) {
+  if (socket.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify(message));
+  }
+}
+
+webSocketServer.on('connection', function(socket, req) {
+  socket.on('error', function(error) {
+    console.error('Register connection failed:', error.message);
+  });
+  socket.on('message', async function(rawMessage) {
+    var request;
+    var requestId;
+
+    try {
+      request = JSON.parse(rawMessage.toString());
+      requestId = request && request.id;
+
+      if (!request || (typeof requestId !== 'string' &&
+          typeof requestId !== 'number')) {
+        var invalid = new Error('A request id is required.');
+        invalid.statusCode = 400;
+        throw invalid;
+      }
+
+      await new Promise(function(resolve, reject) {
+        req.session.reload(function(error) {
+          if (error || !req.session.passport || req.session.passport.user !== req.user.id) {
+            socket.close(1008, 'Please log in again');
+            var expired = new Error('Please log in again.');
+            expired.statusCode = 401;
+            return reject(expired);
+          }
+          resolve();
+        });
+      });
+
+      var payload = request.payload || {};
+      var data;
+
+      switch (request.action) {
+        case 'menu:list':
+          data = await TheMealDealDB.getMenu();
+          break;
+        case 'receipts:list':
+          data = await TheMealDealDB.getReceipts();
+          break;
+        case 'receipt:get':
+          if (typeof payload.id !== 'string' || payload.id.length > 60) {
+            throw Object.assign(new Error('Receipt ID is invalid.'), { statusCode: 400 });
+          }
+          [data] = await TheMealDealDB.getReceipts(payload.id);
+          if (!data) throw Object.assign(new Error('Receipt not found.'), { statusCode: 404 });
+          break;
+        case 'receipt:create':
+          // Take the cashier from the login, not a name supplied by the browser.
+          data = await TheMealDealDB.createReceipt({
+            ...payload,
+            cashier: req.user.prefer || req.user.fullname || req.user.username
+          });
+          webSocketServer.clients.forEach(function(client) {
+            send(client, {
+              type: 'event',
+              event: 'receipt-created',
+              data: { id: data.id }
+            });
+          });
+          break;
+        default:
+          var unsupported = new Error('Unsupported POS request.');
+          unsupported.statusCode = 400;
+          throw unsupported;
+      }
+
+      send(socket, {
+        id: requestId,
+        type: 'response',
+        data: data
+      });
+    } catch (error) {
+      if (requestId === undefined) {
+        requestId = null;
+      }
+
+      if (!error.statusCode) {
+        console.error('Kounter database request failed:', error.message);
+      }
+
+      send(socket, {
+        id: requestId,
+        type: 'error',
+        error: error.statusCode ? error.message : 'The register could not complete that request.'
+      });
+    }
+  });
+});
+
+/**
+ * Listen on provided port, on all network interfaces.
+ */
+
+server.on('error', onError);
+server.on('listening', onListening);
+
+server.ready = TheMealDealDB.initialize()
+  .then(function() {
+    console.log('Kounter database connected.');
+    return new Promise(function(resolve) { server.listen(port, resolve); });
+  })
+  .catch(function(error) {
+    console.error('Kounter could not initialize:', error.message);
+    return TheMealDealDB.close().finally(function() {
+      process.exitCode = 1;
+    });
+  });
+
+server.webSocketServer = webSocketServer;
+module.exports = server;
+
+/**
+ * Normalize a port into a number, string, or false.
+ */
+
+function normalizePort(val) {
+  var port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    // named pipe
+    return val;
+  }
+
+  if (port >= 0) {
+    // port number
+    return port;
+  }
+
+  return false;
+}
+
+/**
+ * Event listener for HTTP server "error" event.
+ */
+
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  var bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  // handle specific listen errors with friendly messages
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+/**
+ * Event listener for HTTP server "listening" event.
+ */
+
+function onListening() {
+  var addr = server.address();
+  var bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  debug('Listening on ' + bind);
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "meal-001",
+    "name": "Classic Burger",
+    "price": 1095,
+    "category": "food"
+  },
+  {
+    "id": "meal-002",
+    "name": "Crispy Chicken Sandwich",
+    "price": 995,
+    "category": "food"
+  },
+  {
+    "id": "meal-003",
+    "name": "Garden Veggie Wrap",
+    "price": 895,
+    "category": "food"
+  },
+  {
+    "id": "meal-004",
+    "name": "Golden Fries",
+    "price": 395,
+    "category": "food"
+  },
+  {
+    "id": "meal-005",
+    "name": "Garden Salad",
+    "price": 795,
+    "category": "food"
+  },
+  {
+    "id": "meal-006",
+    "name": "Tomato Soup",
+    "price": 595,
+    "category": "food"
+  },
+  {
+    "id": "meal-007",
+    "name": "Chicken Tenders",
+    "price": 895,
+    "category": "food"
+  },
+  {
+    "id": "meal-008",
+    "name": "Mac and Cheese",
+    "price": 795,
+    "category": "food"
+  },
+  {
+    "id": "meal-009",
+    "name": "Chocolate Brownie",
+    "price": 495,
+    "category": "dessert"
+  },
+  {
+    "id": "meal-010",
+    "name": "Fresh Lemonade",
+    "price": 295,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-011",
+    "name": "Bottled Water",
+    "price": 150,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-012",
+    "name": "Iced Tea",
+    "price": 250,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-013",
+    "name": "Fountain Soda",
+    "price": 250,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-014",
+    "name": "Pepperoni Pizza Slice",
+    "price": 425,
+    "category": "food"
+  },
+  {
+    "id": "meal-015",
+    "name": "Onion Rings",
+    "price": 450,
+    "category": "food"
+  },
+  {
+    "id": "meal-016",
+    "name": "Classic Hot Dog",
+    "price": 495,
+    "category": "food"
+  },
+  {
+    "id": "meal-017",
+    "name": "Vanilla Milkshake",
+    "price": 495,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-018",
+    "name": "Orange Juice",
+    "price": 325,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-019",
+    "name": "Hot Coffee",
+    "price": 250,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-020",
+    "name": "Root Beer",
+    "price": 295,
+    "category": "drinks"
+  },
+  {
+    "id": "meal-021",
+    "name": "New York Cheesecake",
+    "price": 550,
+    "category": "dessert"
+  },
+  {
+    "id": "meal-022",
+    "name": "Chocolate Chip Cookie",
+    "price": 225,
+    "category": "dessert"
+  },
+  {
+    "id": "meal-023",
+    "name": "Ice Cream Sundae",
+    "price": 495,
+    "category": "dessert"
+  },
+  {
+    "id": "meal-024",
+    "name": "Apple Pie Slice",
+    "price": 450,
+    "category": "dessert"
+  }
+]

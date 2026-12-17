@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Kounter</title>
+  <link rel="stylesheet" href="/stylesheets/pos.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand"><a href="/register"><img src="/kounter.svg" alt=""> Kounter</a></h1>
+    <nav class="site-nav" aria-label="Main navigation">
+      
+      <a href="/register" aria-current="page">Register</a>
+      <a href="/receipts">Receipts</a>
+      <a href="/admin" id="adminLink" hidden>Admin</a>
+      <button type="button" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page register-layout">
+    <section>
+      <h2>Menu</h2>
+      <p><strong id="cashierGreeting"></strong> <time id="registerClock"></time></p>
+      <p id="menuStatus" class="status" role="status">Connecting to the menu...</p>
+
+      <div id="menuTabs" class="menu-tabs" aria-label="Menu categories">
+  <button type="button" data-category="food" aria-pressed="true">Food</button>
+  <button type="button" data-category="drinks" aria-pressed="false">Drinks</button>
+  <button type="button" data-category="dessert" aria-pressed="false">Dessert</button>
+</div>
+      <div class="menu-tools">
+        <label for="menuSearch">Search menu</label>
+        <input id="menuSearch" type="search" autocomplete="off">
+      </div>
+      <section id="products" aria-label="Menu items"></section>
+      <details id="photoCredits" hidden>
+  <summary>Photo credits</summary>
+  <ul id="photoCreditList"></ul>
+</details>
+    </section>
+
+    <aside class="panel cart-panel">
+      <h2>Basket</h2>
+      <div id="cartItems"></div>
+      <div class="summary">
+        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-line"><span>Tax</span><span id="tax">$0.00</span></div>
+        <div class="summary-line grand-total"><span>Total</span><span id="total">$0.00</span></div>
+        <a id="checkoutLink" class="button full-width" href="/checkout" aria-disabled="true">Continue to checkout</a>
+      </div>
+      <p id="cartStatus" class="status" role="status"></p>
+    </aside>
+  </main>
+
+  <script src="/javascripts/session.js"></script>
+  <script src="/javascripts/pos-socket.js"></script>
+  <script src="/javascripts/register.js"></script>
+</body>
+</html>

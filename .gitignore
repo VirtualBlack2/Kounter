@@ -1,4 +1,8 @@
 node_modules/
 .env
+.env.*
+!.env.example
 data/*.json
+!data/the-meal-deal-menu.json
 *.log
+localdata/

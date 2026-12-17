@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt - Kounter</title>
+  <link rel="stylesheet" href="/stylesheets/pos.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand"><a href="/register"><img src="/kounter.svg" alt=""> Kounter</a></h1>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/register">Register</a>
+      <a href="/receipts">Receipts</a>
+      <a href="/admin" id="adminLink" hidden>Admin</a>
+      <button type="button" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="screen-only"><a href="/receipts">Back to receipts</a></p>
+    <p id="receiptStatus" class="status" role="status">Loading receipt...</p>
+    <section id="receiptPaper" class="receipt-card" hidden></section>
+    <div class="receipt-actions screen-only">
+      <button id="printReceipt" type="button" disabled>Print receipt</button>
+    </div>
+  </main>
+
+  <script src="/javascripts/session.js"></script>
+  <script src="/javascripts/pos-socket.js"></script>
+  <script src="/javascripts/receipt.js"></script>
+</body>
+</html>

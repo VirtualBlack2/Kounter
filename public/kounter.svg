@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"
+           role="img" aria-label="K basket logo">
+        <path
+          d="M17 36h66L73 86H27Z"
+          fill="none"
+          stroke="#286745"
+          stroke-width="5">
+        </path>
+
+        <path
+          d="m31 37 12-23m26 23L57 14"
+          stroke="#286745"
+          stroke-width="5"
+          stroke-linecap="round">
+        </path>
+
+        <text
+          x="50" y="73"
+          text-anchor="middle"
+          font-family="Arial"
+          font-size="34"
+          font-weight="bold"
+          fill="#286745">K</text>
+      </svg>

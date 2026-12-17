@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Kounter</title>
+  <link rel="stylesheet" href="/stylesheets/pos.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand"><a href="/register"><img src="/kounter.svg" alt=""> Kounter</a></h1>
+    <nav class="site-nav" aria-label="Main navigation">
+      
+      <a href="/register">Register</a>
+      <a href="/receipts">Receipts</a>
+      <a href="/admin" id="adminLink" hidden>Admin</a>
+      <button type="button" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Checkout</h2>
+      <p><a href="/register">Back to register</a></p>
+      <p id="checkoutStatus" class="status" role="status"></p>
+      <div id="orderSummary"></div>
+
+      <form id="checkoutForm">
+        <label class="form-row">
+          Cashier name
+          <input id="cashier" name="cashier" maxlength="60" readonly>
+        </label>
+
+        <label class="form-row">
+          Payment method
+          <select id="paymentMethod" name="paymentMethod">
+            <option value="cash">Cash</option>
+            <option value="card">Card (demo only)</option>
+          </select>
+        </label>
+
+        <label id="cashRow" class="form-row">
+          Cash received ($)
+          <input id="cashReceived" type="number" min="0" step="0.01" required>
+        </label>
+        <p id="cardMessage" hidden>Demo card payment only. No card details are collected or charged.</p>
+        <p id="checkoutError" class="status error" role="alert"></p>
+        <button id="completeSale" type="submit" disabled>Complete sale</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/javascripts/session.js"></script>
+  <script src="/javascripts/pos-socket.js"></script>
+  <script src="/javascripts/checkout.js"></script>
+</body>
+</html>

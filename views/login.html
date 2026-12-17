@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sign in | Kounter</title>
+    <link rel="stylesheet" href="/stylesheets/pos.css">
+</head>
+
+<body>
+    <main class="page">
+        <section class="panel login-panel">
+            <img src="/kounter.svg" alt="Kounter basket logo">
+            <h1>Kounter</h1>
+            <form id="loginForm">
+                <label class="form-row">Username<input id="username" name="username" autocomplete="username" required
+                        autofocus maxlength="40"></label>
+                <label class="form-row">Password<input id="password" name="password" type="password"
+                        autocomplete="current-password" required></label>
+                <button class="button full-width">Sign in</button>
+                <p id="loginError" class="status" role="alert"></p>
+            </form>
+        </section>
+    </main>
+    <script src="/javascripts/login.js"></script>
+</body>
+
+</html>
