@@ -98,7 +98,7 @@ async function getMenu() {
   const { rows } = await pool.query(
     `SELECT id, name, image_url AS image, price_cents AS price, category
      FROM the_meal_deal_menu
-     WHERE active = true AND category IN ('food', 'drinks', 'dessert')
+     WHERE active = true AND category IN ('food', 'drinks', 'dessert') AND id = ANY($1::text[])
      ORDER BY name`
   );
 
