@@ -18,7 +18,7 @@ We made a register, checkout, and receipt pages. We put together a familiar Food
 
 ## How we used AI
 
-We used ChatGPT to write and revise parts of the Express, authentication, and WebSocket integration. It created the skeleton and we just created more from what it already made. It suggested extra menu items; and we constructed a more elaborated the meal deal json file. 
+We used ChatGPT to write and revise parts of the Express, authentication, and WebSocket integration. It created the skeleton and we just created more from what it already made. It suggested extra menu items; and we constructed a more elaborated the meal deal json file. The AI has implemented many fail safes in case of saving issues or menu recovery when loading or printing.
 
 ## WikiMedia API SITE
 https://en.wikipedia.org/w/api.php?
